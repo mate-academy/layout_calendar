@@ -1,7 +1,11 @@
+@use 'sass:list';
+
 $day-size: 100px;
 $day-gap: 1px;
 $days-in-week: 7;
 $calendar-width: $days-in-week * $day-size + ($days-in-week - 1) * $day-gap;
+$week-days: mon, tue, wed, thu, fri, sat, sun;
+$min-month-length: 28;
 $max-month-length: 31;
 
 body {
@@ -43,6 +47,20 @@ body {
       &:nth-child(#{$day})::before {
         content: '#{$day}';
       }
+    }
+  }
+
+  @each $week-day in $week-days {
+    $offset: list.index($week-days, $week-day) - 1;
+
+    &--start-day-#{$week-day} .calendar__day:first-child {
+      margin-left: $offset * ($day-size + $day-gap);
+    }
+  }
+
+  @for $length from $min-month-length through $max-month-length {
+    &--month-length-#{$length} .calendar__day:nth-child(n + #{$length + 1}) {
+      display: none;
     }
   }
 }
