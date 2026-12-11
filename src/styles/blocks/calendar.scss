@@ -1,0 +1,50 @@
+.calendar {
+  display: flex;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+  gap: $space;
+  padding: $paddings;
+  width: calc($day-size * $days-in-week + $paddings * 2 + $space * 6);
+
+  &__day {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    background-color: $calendar-day-color;
+    border: 1px solid $calendar-day-border-color;
+    width: $day-size;
+    height: $day-size;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    transition: 0.5s;
+
+    &:hover {
+      cursor: pointer;
+      background-color: $calendar-day-color-hover;
+      transform: translateY(-20px);
+    }
+
+    @for $i from 1 through $month-length {
+      &:nth-child(#{$i})::before {
+        content: '#{$i}';
+      }
+    }
+  }
+
+  $i: 0;
+
+  @each $day in $days {
+    &--start-day-#{$day} .calendar__day:first-child {
+      margin-left: calc(#{$i} * ($day-size + $space));
+    }
+
+    $i: $i + 1;
+  }
+
+  @for $length from 28 through 31 {
+    &--month-length-#{$length} .calendar__day:nth-child(n + #{$length + 1}) {
+      display: none;
+    }
+  }
+}
