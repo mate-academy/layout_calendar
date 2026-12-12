@@ -1,0 +1,76 @@
+@use 'sass:list';
+
+$days-in-week: 7;
+$max-month-length: 31;
+$min-month-length: 28;
+$week-days: mon, tue, wed, thu, fri, sat, sun;
+$day-size: 100px;
+$day-gap: 1px;
+$day-border-width: 1px;
+$day-color: #eee;
+$day-hover-color: #ffbfcb;
+$day-hover-offset: -20px;
+$day-border-color: #000;
+$calendar-padding: 10px;
+$transition-duration: 0.5s;
+$week-width: $days-in-week * $day-size + ($days-in-week - 1) * $day-gap;
+$calendar-width: $week-width + 2 * $calendar-padding;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calendar {
+  box-sizing: border-box;
+  width: $calendar-width;
+  padding: $calendar-padding;
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  gap: $day-gap;
+
+  &__day {
+    box-sizing: border-box;
+    width: $day-size;
+    height: $day-size;
+    border: $day-border-width solid $day-border-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $day-color;
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    cursor: pointer;
+    transition-property: background-color, transform;
+    transition-duration: $transition-duration;
+
+    &:hover {
+      background-color: $day-hover-color;
+      transform: translateY($day-hover-offset);
+    }
+
+    @for $day from 1 through $max-month-length {
+      &:nth-child(#{$day})::before {
+        content: '#{$day}';
+      }
+    }
+  }
+
+  @each $week-day in $week-days {
+    $skipped-days: list.index($week-days, $week-day) - 1;
+
+    &--start-day-#{$week-day} &__day:first-child {
+      margin-left: $skipped-days * ($day-size + $day-gap);
+    }
+  }
+
+  @for $length from $min-month-length through $max-month-length {
+    &--month-length-#{$length} &__day:nth-child(n + #{$length + 1}) {
+      display: none;
+    }
+  }
+}
