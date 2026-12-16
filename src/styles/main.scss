@@ -1,0 +1,86 @@
+$day-size: 100px;
+$gap-size: 1px;
+$padding-size: 10px;
+$columns-count: 7;
+$days-count: 31;
+$font-size-day: 30px;
+$border-color: #000;
+$day-bg: #eee;
+$hover-bg: #ffbfcb;
+$hover-lift: 20px;
+$transition-time: 0.5s;
+$days-width: $columns-count * $day-size;
+$gaps-width: ($columns-count - 1) * $gap-size;
+$horizontal-padding: 2 * $padding-size;
+$start-days: (
+  mon: 0,
+  tue: 1,
+  wed: 2,
+  thu: 3,
+  fri: 4,
+  sat: 5,
+  sun: 6,
+);
+$month-lengths: 28, 29, 30, 31;
+
+body {
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.calendar {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap-size;
+  padding: $padding-size;
+  width: $days-width + $gaps-width + $horizontal-padding;
+
+  @each $day-name, $index in $start-days {
+    &--start-day-#{$day-name} {
+      .calendar__day:first-child {
+        margin-left: $index * ($day-size + $gap-size);
+      }
+    }
+  }
+
+  @each $length in $month-lengths {
+    &--month-length-#{$length} {
+      .calendar__day:nth-child(n + #{$length + 1}) {
+        display: none;
+      }
+    }
+  }
+
+  &__day {
+    box-sizing: border-box;
+    width: $day-size;
+    height: $day-size;
+    background-color: $day-bg;
+    border: 1px solid $border-color;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition:
+      transform $transition-time,
+      background-color $transition-time;
+
+    &:hover {
+      cursor: pointer;
+      background-color: #ffbfcb;
+      transform: translateY(-20px);
+    }
+
+    @for $day from 1 through $days-count {
+      &:nth-child(#{$day})::before {
+        content: '#{$day}';
+        font-size: $font-size-day;
+      }
+    }
+  }
+}
