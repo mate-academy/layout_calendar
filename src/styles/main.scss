@@ -1,0 +1,80 @@
+$day-size: 100px;
+$day-gap: 1px;
+$calendar-padding: 10px;
+$day-bg-color: #eee;
+$day-hover-color: #ffbfcb;
+$day-in-week: 7;
+$days-width: $day-size * $day-in-week + $day-gap * ($day-in-week - 1);
+$calendar-width: $days-width + $calendar-padding * 2;
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+}
+
+.calendar {
+  display: flex;
+  flex-wrap: wrap;
+  width: $calendar-width;
+  padding: $calendar-padding;
+  gap: $day-gap;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+.calendar__day {
+  width: $day-size;
+  height: $day-size;
+  background-color: $day-bg-color;
+  border: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition:
+    background-color 0.5s ease,
+    transform 0.5s ease;
+}
+
+.calendar__day:hover {
+  background-color: $day-hover-color;
+  cursor: pointer;
+  transform: translateY(-20px);
+}
+
+@for $day from 1 through 31 {
+  .calendar__day:nth-child(#{$day})::before {
+    content: '#{$day}';
+  }
+}
+
+$start-days: (
+  mon: 0,
+  tue: 1,
+  wed: 2,
+  thu: 3,
+  fri: 4,
+  sat: 5,
+  sun: 6,
+);
+
+@each $day, $index in $start-days {
+  .calendar--start-day-#{$day} {
+    .calendar__day:first-child {
+      margin-left: $index * ($day-size + $day-gap);
+    }
+  }
+}
+
+@for $length from 28 through 31 {
+  .calendar--month-length-#{$length} {
+    .calendar__day:nth-child(n + #{$length + 1}) {
+      display: none;
+    }
+  }
+}
