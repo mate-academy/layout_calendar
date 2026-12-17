@@ -1,0 +1,70 @@
+@use 'sass:list';
+@use 'variables';
+
+$calendar-days-width: variables.$calendar-width * 7;
+$calendar-gaps-width: variables.$calendar-gap * 6;
+$calendar-days-height: variables.$calendar-height * 6;
+$calendar-gaps-height: variables.$calendar-gap * 5;
+$calendar-width-with-gaps: $calendar-days-width + $calendar-gaps-width;
+$calendar-height-with-gaps: $calendar-days-height + $calendar-gaps-height;
+$calendar-day-step: variables.$calendar-width + variables.$calendar-gap;
+
+.calendar {
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: row wrap;
+  align-content: flex-start;
+  gap: variables.$calendar-gap;
+  padding: variables.$calendar-padding;
+  width: calc($calendar-width-with-gaps + variables.$calendar-padding * 2);
+}
+
+.calendar__day {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: variables.$calendar-width;
+  height: variables.$calendar-height;
+  border: variables.$calendar-border;
+  background-color: variables.$calendar-background-color;
+  cursor: pointer;
+  transition:
+    background-color 0.5s ease,
+    transform 0.5s ease;
+}
+
+.calendar__day:hover {
+  background-color: variables.$calendar-day-hover-background-color;
+  transform: translateY(-20px);
+}
+
+@for $day from 1 through 31 {
+  .calendar__day:nth-child(#{$day}) {
+    &::before {
+      content: '#{$day}';
+    }
+  }
+}
+
+@each $day in variables.$days {
+  .calendar--start-day-#{$day} {
+    .calendar__day:nth-child(1) {
+      margin-left: calc(
+        $calendar-day-step * (list.index(variables.$days, $day) - 1)
+      );
+    }
+  }
+}
+
+@for $month-length from 28 through 31 {
+  .calendar--month-length-#{$month-length} {
+    @if $month-length < 31 {
+      @for $month-day from ($month-length + 1) through 31 {
+        .calendar__day:nth-child(#{$month-day}) {
+          display: none;
+        }
+      }
+    }
+  }
+}
