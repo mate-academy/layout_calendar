@@ -1,0 +1,58 @@
+.calendar {
+  display: flex;
+  gap: $gap;
+  width: ($calendar-day-width * $column-count) + ($gap * $column-count - $gap);
+  flex-wrap: wrap;
+  &__day {
+    background-color: $main-background-color;
+    width: $calendar-day-width;
+    box-sizing: border-box;
+    border: 1px solid #000;
+    height: $calendar-day-height;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: $main-font;
+    font-size: $main-font-size;
+    transition: $transition;
+    &:hover {
+      cursor: pointer;
+      background-color: $secondary-background-color;
+      transform: translateY(-20px);
+    }
+  }
+}
+
+$startDays: (
+  mon: 0,
+  tue: 1,
+  wed: 2,
+  thu: 3,
+  fri: 4,
+  sat: 5,
+  sun: 6,
+);
+
+@each $day, $serialNumber in $startDays {
+  .calendar--start-day-#{$day} {
+    .calendar__day:first-child {
+      margin-left: $serialNumber * $calendar-day-width + $gap;
+    }
+  }
+}
+
+@for $i from 1 through 31 {
+  .calendar__day:nth-child(#{$i})::before {
+    content: '#{$i}';
+  }
+  .calendar--month-length-#{$i} {
+    @for $y from 1 through $i {
+      .calendar__day {
+        display: none;
+      }
+      .calendar__day:nth-child(#{$y}) {
+        display: flex;
+      }
+    }
+  }
+}
