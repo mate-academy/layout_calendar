@@ -3,6 +3,7 @@
   gap: $gap;
   width: ($calendar-day-width * $column-count) + ($gap * $column-count - $gap);
   flex-wrap: wrap;
+  padding: 10px;
   &__day {
     background-color: $main-background-color;
     width: $calendar-day-width;
@@ -36,7 +37,7 @@ $startDays: (
 @each $day, $serialNumber in $startDays {
   .calendar--start-day-#{$day} {
     .calendar__day:first-child {
-      margin-left: $serialNumber * $calendar-day-width + $gap;
+      margin-left: $serialNumber * ($calendar-day-width + $gap);
     }
   }
 }
