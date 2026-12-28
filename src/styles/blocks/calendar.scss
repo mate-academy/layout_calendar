@@ -1,9 +1,9 @@
 .calendar {
   display: flex;
   flex-wrap: wrap;
-  gap: 1px;
+  gap: $gap;
   box-sizing: border-box;
-  width: 726px;
+  width: $day-size * 7 + $gap * 6 + 20px;
   padding: 10px;
   margin: 0;
   list-style: none;
@@ -13,12 +13,11 @@
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: 100px;
-    height: 100px;
+    width: $day-size;
+    height: $day-size;
     font-family: Arial, sans-serif;
     font-size: 30px;
     color: $color-text;
-    cursor: pointer;
     background-color: $color-day;
     border: 1px solid #000;
     transition:
@@ -26,6 +25,7 @@
       background-color 0.5s;
 
     &:hover {
+      cursor: pointer;
       background-color: $color-day-hover;
       transform: translateY(-20px);
     }
@@ -49,7 +49,7 @@
 
   @each $name, $offset in $start-days {
     &--start-day-#{$name} &__day:first-child {
-      margin-left: $offset * 101px;
+      margin-left: $offset * ($day-size + $gap);
     }
   }
 
